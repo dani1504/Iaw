@@ -24,5 +24,14 @@ function leer_env(string $fichero): array
 //         En este fichero no puede quedar escrita ninguna contraseña.
 function conectar(): PDO
 {
+    $dsn = 'mysql:host=db;dbname=club;charset=utf8mb4';            // MariaDB habla el mismo «idioma» que MySQL
+    $pdo = new PDO($dsn, $usuario, $clave, [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,      // si algo falla, que avise
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,            // cada fila, un array con los nombres de columna
+    ]);
+    $libros = $pdo->query('SELECT titulo, autor, anio FROM libros ORDER BY anio')->fetchAll();
+
+    $cfg = leer_env('/etc/club/club.env');
+    $dsn = "mysql:host={$cfg['DB_HOST']};dbname={$cfg['DB_NAME']};charset=utf8mb4";
     throw new RuntimeException('Sin hacer: conectar() (C2)');
 }
