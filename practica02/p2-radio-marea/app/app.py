@@ -82,6 +82,16 @@ def podcast_id(id):
         return jsonify({"error": "No se admiten letras, solo numeros"}), 404
     return jsonify(leer_podcasts(request.args.get(id)))
 
+@app.route("/api/podcasts/<int:id>/titulo", methods=["GET"])
+def titulo_id(id):
+    for x in leer_podcasts():
+        if id == x["id"]:
+            return jsonify({ "id": x["id"], "titulo": x["titulo"] })
+    return jsonify({"error": "No existe ese podcast"}), 404
+    if id != int(id):
+        return jsonify({"error": "No se admiten letras, solo numeros"}), 404
+    return jsonify(leer_podcasts(request.args.get(id)))
+
 @app.route("/api/entrar", methods=["POST"])
 def entrar():
     # 👀 El locutor entra con la contraseña del estudio (LOCUTOR_CLAVE, en radio.env) y se lleva la «pulsera» (UD5, apartado 7).
@@ -99,3 +109,4 @@ def estudio():
     if "locutor" not in session:
         return jsonify({"error": "Primero, POST /api/entrar"}), 401
     return jsonify({"locutor": session.get("locutor"), "siguiente": "Noticias del puerto, a las 13:00"})
+
